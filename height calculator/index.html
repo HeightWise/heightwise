@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeightWise | Your Height Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('page1'); return false;">
+      <span class="brand-icon">H</span>
+      <span>HeightWise</span>
+    </a>
+    <span class="top-note">Your height journey starts here ✨</span>
+  </header>
+
+  <nav class="navigation" aria-label="Main navigation">
+    <button class="nav-btn active" data-page="page1" onclick="showPage('page1', this)">Height Calculator</button>
+    <button class="nav-btn" data-page="page2" onclick="showPage('page2', this)">Growth Guide</button>
+    <button class="nav-btn" data-page="page3" onclick="showPage('page3', this)">CM Converter</button>
+    <button class="nav-btn" data-page="page4" onclick="showPage('page4', this)">Compare Heights</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- PAGE 1: HEIGHT CALCULATOR -->
+    <section class="page active" id="page1">
+      <div class="page-heading">
+        <span class="eyebrow">WELCOME TO HEIGHTWISE</span>
+        <h1>Your Height Calculator</h1>
+        <p>Explore a rough family-based height estimate using your parents' heights.</p>
+      </div>
+
+      <div class="calculator-card" id="calculator">
+        <div class="card-heading">
+          <div>
+            <span class="small-label">HEIGHT ESTIMATOR</span>
+            <h2>Let's calculate ✨</h2>
+            <p>Enter the measurements below.</p>
+          </div>
+          <span class="card-emoji">📏</span>
+        </div>
+
+        <form id="heightForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="currentHeight">Your current height (cm)</label>
+              <input type="number" id="currentHeight" min="50" max="250" placeholder="e.g. 175" required>
+            </div>
+            <div class="field">
+              <label for="age">Your age</label>
+              <input type="number" id="age" min="5" max="100" placeholder="e.g. 16" required>
+            </div>
+            <div class="field">
+              <label for="fatherHeight">Father's height (cm)</label>
+              <input type="number" id="fatherHeight" min="100" max="230" placeholder="e.g. 174" required>
+            </div>
+            <div class="field">
+              <label for="motherHeight">Mother's height (cm)</label>
+              <input type="number" id="motherHeight" min="100" max="230" placeholder="e.g. 160" required>
+            </div>
+          </div>
+
+          <div class="field gender-field">
+            <label for="sex">Gender</label>
+            <select id="sex" required>
+              <option value="">Choose one</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <button class="primary-btn" type="submit">Calculate estimate <span>→</span></button>
+        </form>
+
+        <div class="result-box" id="calculatorResult" aria-live="polite">
+          <span class="result-icon">💡</span>
+          <div>
+            <strong>Your result will appear here.</strong>
+            <p>Enter your measurements and press Calculate estimate.</p>
+          </div>
+        </div>
+
+        <p class="disclaimer">This is a rough family-based estimate, not a prediction or medical assessment. Actual growth varies. A healthcare professional can assess growth using your growth history and other relevant information.</p>
+      </div>
+
+      <div class="info-strip">
+        <span>🌱</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Height is influenced by many factors, including genetics and development. Everyone grows at their own pace.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GROWTH GUIDE -->
+    <section class="page" id="page2">
+      <div class="page-heading">
+        <span class="eyebrow">LEARN ABOUT GROWTH</span>
+        <h1>Your Growth Guide 🌱</h1>
+        <p>Understand how growth works and how to support your general health.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-icon">😴</span>
+          <h3>Sleep well</h3>
+          <p>Sleep is important for normal development. Teenagers generally need around 8–10 hours each night.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-icon">🥗</span>
+          <h3>Eat balanced meals</h3>
+          <p>Eat a variety of foods, including fruits, vegetables, protein sources, grains and calcium-rich foods.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-icon">🏃</span>
+          <h3>Stay active</h3>
+          <p>Enjoy regular movement and activities you like. Exercise supports overall health and strong bones.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-icon">🧬</span>
+          <h3>Understand genetics</h3>
+          <p>Family genetics play an important role in height, but growth and development differ from person to person.</p>
+        </article>
+      </div>
+
+      <div class="content-card">
+        <h2>What does a growth chart show?</h2>
+        <p>A growth chart shows how a person's measurements change over time. It can help show a general growth pattern. One measurement alone cannot tell you exactly how tall someone will become.</p>
+        <div class="chart-wrap">
+          <canvas id="growthChart" aria-label="Illustrative example of height increasing over age"></canvas>
+        </div>
+        <p class="chart-caption">Illustrative example only — not real medical reference data and not a personal prediction.</p>
+      </div>
+
+      <div class="content-card">
+        <h2>What is a growth spurt?</h2>
+        <p>A growth spurt is a period when height increases more quickly than usual. Its timing and amount vary between people. Puberty does not happen at exactly the same age for everyone.</p>
+        <div class="tip-box">
+          <strong>Good to know:</strong> You cannot force a growth spurt with a particular food, exercise, supplement or routine. Healthy habits support normal development, but they do not guarantee extra height.
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CONVERTER -->
+    <section class="page" id="page3">
+      <div class="page-heading">
+        <span class="eyebrow">QUICK MEASUREMENT TOOL</span>
+        <h1>CM to Feet & Inches</h1>
+        <p>Convert centimetres into feet and inches in seconds.</p>
+      </div>
+
+      <div class="converter-card">
+        <div class="converter-icon">📐</div>
+        <h2>Height Converter</h2>
+        <label for="cmInput">Enter height in centimetres</label>
+        <input type="number" id="cmInput" min="1" max="300" placeholder="e.g. 175">
+        <button class="primary-btn" id="convertBtn" type="button">Convert height →</button>
+        <div class="conversion-result" id="conversionResult" aria-live="polite">
+          <span class="small-label">YOUR CONVERSION</span>
+          <strong>—</strong>
+          <p>Enter a height to see the result.</p>
+        </div>
+      </div>
+
+      <div class="content-card conversion-reference">
+        <h2>Quick reference</h2>
+        <div class="reference-grid">
+          <div><strong>150 cm</strong><span>4 ft 11.1 in</span></div>
+          <div><strong>160 cm</strong><span>5 ft 3.0 in</span></div>
+          <div><strong>170 cm</strong><span>5 ft 6.9 in</span></div>
+          <div><strong>175 cm</strong><span>5 ft 8.9 in</span></div>
+          <div><strong>180 cm</strong><span>5 ft 10.9 in</span></div>
+          <div><strong>190 cm</strong><span>6 ft 2.8 in</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: HEIGHT COMPARISON -->
+    <section class="page" id="page4">
+      <div class="page-heading">
+        <span class="eyebrow">VISUAL HEIGHT TOOL</span>
+        <h1>Compare Heights 📏</h1>
+        <p>Choose two heights and see how they compare side by side.</p>
+      </div>
+
+      <div class="comparison-card">
+        <div class="comparison-controls">
+          <div class="person-control">
+            <h3>Person 1</h3>
+            <label for="person1Gender">Illustration</label>
+            <select id="person1Gender">
+              <option value="male">Male figure</option>
+              <option value="female">Female figure</option>
+            </select>
+            <label for="person1Height">Height (cm)</label>
+            <input type="number" id="person1Height" min="80" max="250" value="175">
+            <label for="person1Color">Clothing color</label>
+            <select id="person1Color">
+              <option value="#7865c9">Purple</option>
+              <option value="#347eb9">Blue</option>
+              <option value="#3b9a80">Green</option>
+              <option value="#c76b83">Rose</option>
+              <option value="#d18a42">Orange</option>
+            </select>
+          </div>
+          <div class="person-control">
+            <h3>Person 2</h3>
+            <label for="person2Gender">Illustration</label>
+            <select id="person2Gender">
+              <option value="female">Female figure</option>
+              <option value="male">Male figure</option>
+            </select>
+            <label for="person2Height">Height (cm)</label>
+            <input type="number" id="person2Height" min="80" max="250" value="160">
+            <label for="person2Color">Clothing color</label>
+            <select id="person2Color">
+              <option value="#e58aa4">Rose</option>
+              <option value="#347eb9">Blue</option>
+              <option value="#3b9a80">Green</option>
+              <option value="#7865c9">Purple</option>
+              <option value="#d18a42">Orange</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="compareBtn" type="button">Compare heights →</button>
+
+        <div class="comparison-stage">
+          <div class="wall-lines">
+            <span class="wall-mark mark-250">250</span>
+            <span class="wall-mark mark-200">200</span>
+            <span class="wall-mark mark-150">150</span>
+            <span class="wall-mark mark-100">100</span>
+            <span class="wall-mark mark-50">50</span>
+            <span class="wall-unit">cm</span>
+          </div>
+          <div class="people-area">
+            <div class="person-display">
+              <svg id="person1Svg" class="person-svg" viewBox="0 0 180 462" role="img" aria-label="Person 1 height illustration">
+                <g id="person1Drawing"></g>
+              </svg>
+              <strong id="person1Label">175 cm</strong>
+            </div>
+            <div class="person-display">
+              <svg id="person2Svg" class="person-svg" viewBox="0 0 180 462" role="img" aria-label="Person 2 height illustration">
+                <g id="person2Drawing"></g>
+              </svg>
+              <strong id="person2Label">160 cm</strong>
+            </div>
+          </div>
+        </div>
+        <div class="comparison-summary" id="comparisonSummary" aria-live="polite">Person 1 is 15 cm taller than Person 2.</div>
+        <p class="disclaimer">The figures are simple illustrations to help compare heights visually. They are not anatomical models.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand-footer">HeightWise ✨</span>
+    <p>Learn, explore, and understand your growth journey.</p>
+    <small>For educational purposes only.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
